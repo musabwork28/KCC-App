@@ -1,0 +1,73 @@
+:root {
+  --kcc-green: #0f766e;
+  --kcc-green-dark: #115e59;
+  --kcc-amber: #d97706;
+  --kcc-red: #dc2626;
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+a { text-decoration: none; color: inherit; }
+
+.container { max-width: 1200px; margin: 0 auto; padding: 1rem; }
+
+/* Navbar */
+.navbar { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; }
+.nav-inner { max-width: 1200px; margin: 0 auto; padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; }
+.brand { font-weight: 800; color: var(--kcc-green); font-size: 1.15rem; display: flex; align-items: center; gap: 0.5rem; }
+.nav-links { display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; }
+.nav-links a { font-size: 0.9rem; font-weight: 500; padding: 0.4rem 0.65rem; border-radius: 6px; }
+.nav-links a:hover, .nav-links a.active { background: #f0fdfa; color: var(--kcc-green); }
+
+/* Buttons & Inputs */
+.btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 1rem; border-radius: 8px; border: 1px solid transparent; font-weight: 600; font-size: 0.9rem; cursor: pointer; transition: 0.15s; }
+.btn-primary { background: var(--kcc-green); color: white; }
+.btn-primary:hover { background: var(--kcc-green-dark); }
+.btn-outline { background: white; border-color: var(--border); color: var(--text); }
+.btn-outline:hover { background: #f1f5f9; }
+.btn-danger { background: var(--kcc-red); color: white; }
+.btn-sm { padding: 0.35rem 0.65rem; font-size: 0.8rem; }
+
+input, select, textarea { width: 100%; padding: 0.6rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.95rem; background: white; }
+input:focus, select:focus, textarea:focus { outline: 2px solid #99f6e4; border-color: var(--kcc-green); }
+label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.3rem; color: #334155; }
+
+/* Cards & Grid */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+.grid-2 { display: grid; grid-template-columns: 2fr 1fr; gap: 1rem; }
+.kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.85rem; margin-bottom: 1.25rem; }
+.kpi-card h4 { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.kpi-card .val { font-size: 1.65rem; font-weight: 800; color: var(--text); margin-top: 0.2rem; }
+
+/* Badges */
+.badge { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 99px; font-size: 0.75rem; font-weight: 700; text-transform: capitalize; }
+.badge-active, .badge-resolved { background: #dcfce7; color: #166534; }
+.badge-near_full, .badge-assigned, .badge-in_progress { background: #fef3c7; color: #92400e; }
+.badge-maintenance, .badge-open, .badge-rejected { background: #fee2e2; color: #991b1b; }
+
+/* Tables */
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+th, td { text-align: left; padding: 0.65rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+th { background: #f8fafc; font-weight: 600; color: var(--muted); }
+
+/* Map */
+.map-box { height: 480px; width: 100%; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); z-index: 1; }
+.bin-list { max-height: 440px; overflow-y: auto; display: flex; flex-direction: column; gap: 0.6rem; }
+.bin-item { padding: 0.75rem; border: 1px solid var(--border); border-radius: 8px; }
+
+.alert { padding: 0.85rem; border-radius: 8px; font-size: 0.9rem; margin-bottom: 1rem; }
+.alert-warn { background: #fffbeb; border: 1px solid #fcd34d; color: #92400e; }
+.alert-success { background: #f0fdf4; border: 1px solid #86efac; color: #166534; }
+.alert-error { background: #fef2f2; border: 1px solid #fca5a5; color: #991b1b; }
+
+@media (max-width: 850px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .map-box { height: 340px; }
+}
